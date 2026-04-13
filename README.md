@@ -35,7 +35,15 @@ jitsu-skills fills the gap: **14 orchestration skills organized by 7 personas**,
 
 ## Quick Start
 
-**3 install methods:**
+**Full environment bootstrap (new device):**
+
+```bash
+# One command — installs 200+ community skills, 14 orchestration skills,
+# jitsu-os persona system, CLAUDE.md, hooks, and weekly auto-updater
+curl -sL https://raw.githubusercontent.com/0xjitsu/jitsu-skills/main/scripts/bootstrap.sh | bash
+```
+
+**Or install just the orchestration skills:**
 
 ```bash
 # 1. Claude Code plugin (recommended)
@@ -46,7 +54,7 @@ npx @0xjitsu/skills install
 
 # 3. Manual (clone + symlink)
 git clone https://github.com/0xjitsu/jitsu-skills.git
-cd jitsu-skills && bash scripts/install.sh
+cd jitsu-skills && bun bin/cli.js install
 ```
 
 ---
