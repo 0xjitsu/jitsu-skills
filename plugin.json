@@ -1,0 +1,23 @@
+{
+  "name": "jitsu-skills",
+  "version": "1.0.0",
+  "description": "Persona-based AI skill ecosystem — orchestration skills for outbound campaigns, open source publishing, security auditing, macOS automation, and full-stack development. 7 personas, 14 skills, universal format.",
+  "author": "0xjitsu",
+  "license": "AGPL-3.0-or-later",
+  "skills": [
+    "skills/campaign-sequencer",
+    "skills/template-personalizer",
+    "skills/lead-scorer",
+    "skills/npm-publish",
+    "skills/changelog-gen",
+    "skills/pii-sweep",
+    "skills/secret-scanner",
+    "skills/dep-audit",
+    "skills/launchagent-builder",
+    "skills/keychain-manager",
+    "skills/supabase-schema",
+    "skills/chart-builder",
+    "skills/proposal-builder",
+    "skills/meeting-prep"
+  ]
+}

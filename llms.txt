@@ -1,0 +1,49 @@
+# jitsu-skills
+
+> Persona-based AI skill ecosystem — 7 personas, 14 orchestration skills for Claude Code, Claude Chat, and Agent SDK.
+
+## Install
+
+- Claude Code plugin: `claude plugin add jitsu-skills`
+- npm: `npx @0xjitsu/skills install`
+- Manual: `git clone https://github.com/0xjitsu/jitsu-skills.git && cd jitsu-skills && bun bin/cli.js install`
+
+## Personas
+
+- Campaign Ops (campaign-ops): Outbound campaigns, lead enrichment, multi-channel sequencing
+- Ship Captain (ship-captain): Open source publishing, npm releases, changelogs, PII scrubbing
+- Guardian (guardian): Security auditing, secret scanning, dependency vulnerabilities
+- Machinist (machinist): macOS automation, LaunchAgents, Keychain secret management
+- Architect (architect): Full-stack dev, Supabase schema design, data visualization
+- Researcher (researcher): R&D proposal apps, citations, glass morphism UI
+- Coordinator (coordinator): Meeting prep, cross-tool context aggregation
+
+## Skills
+
+- campaign-sequencer: Multi-channel drip sequences orchestrating Clay + Gmail + Slack + Scheduled Tasks
+- template-personalizer: Merge-field personalization engine with tone controls (formal, casual, CT-style)
+- lead-scorer: Weighted lead scoring from Clay enrichment data (company fit, title, tech stack)
+- npm-publish: Full npm publish pipeline — version bump, changelog, build, publish, GitHub release
+- changelog-gen: Parse conventional commits into categorized CHANGELOG.md entries
+- pii-sweep: Pre-publish PII and secrets scrubbing with sample data replacement
+- secret-scanner: Scan full git history for accidentally committed secrets and credentials
+- dep-audit: npm audit + Sonatype cross-reference for actionable vulnerability reports
+- launchagent-builder: Generate validated com.berna.* plist files for macOS LaunchAgents
+- keychain-manager: Unified macOS Keychain interface for storing and rotating secrets
+- supabase-schema: Natural language to complete Supabase migration (tables, RLS, indexes, types)
+- chart-builder: Dark-themed Chart.js/Recharts with glass morphism and accessibility
+- proposal-builder: Scaffold R&D proposal apps with Next.js, scroll-spy, citations, Lighthouse 100
+- meeting-prep: Pull Calendar + Clay + Slack + Notion into a structured meeting briefing
+
+## Universal Format
+
+Each skill ships as SKILL.md (Claude Code native) + prompt.txt (portable for Claude Chat, Agent SDK, any harness).
+
+## License
+
+AGPL-3.0-or-later. Commercial license available.
+
+## Links
+
+- Repository: https://github.com/0xjitsu/jitsu-skills
+- npm: https://www.npmjs.com/package/@0xjitsu/skills

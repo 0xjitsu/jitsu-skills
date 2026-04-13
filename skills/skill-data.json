@@ -1,0 +1,182 @@
+{
+  "version": "1.0.0",
+  "personas": [
+    { "id": "campaign-ops", "label": "Campaign Ops", "icon": "\ud83d\udce4", "color": "#3B82F6", "description": "Outbound campaigns, lead enrichment, multi-channel sequencing" },
+    { "id": "ship-captain", "label": "Ship Captain", "icon": "\ud83d\ude80", "color": "#8B5CF6", "description": "Open source publishing, npm releases, changelogs" },
+    { "id": "guardian", "label": "Guardian", "icon": "\ud83d\udee1\ufe0f", "color": "#EF4444", "description": "Security auditing, secret scanning, vulnerability detection" },
+    { "id": "machinist", "label": "Machinist", "icon": "\u2699\ufe0f", "color": "#F59E0B", "description": "macOS automation, LaunchAgents, Keychain management" },
+    { "id": "architect", "label": "Architect", "icon": "\ud83c\udfd7\ufe0f", "color": "#10B981", "description": "Full-stack development, database schemas, data visualization" },
+    { "id": "researcher", "label": "Researcher", "icon": "\ud83d\udd2c", "color": "#6366F1", "description": "R&D proposals, citations, research apps" },
+    { "id": "coordinator", "label": "Coordinator", "icon": "\ud83e\udd1d", "color": "#EC4899", "description": "Meeting prep, team updates, cross-tool orchestration" }
+  ],
+  "nodes": [
+    {
+      "id": "core",
+      "label": "Claude Core",
+      "persona": "root",
+      "tier": 0,
+      "description": "Base AI assistant capabilities — file editing, search, shell access",
+      "status": "mastered",
+      "prerequisites": [],
+      "platforms": ["claude-code", "claude-chat", "agent-sdk"]
+    },
+    {
+      "id": "template-personalizer",
+      "label": "Template Personalizer",
+      "persona": "campaign-ops",
+      "tier": 1,
+      "description": "Merge-field personalization with Clay enrichment data and tone controls",
+      "status": "available",
+      "prerequisites": ["core"],
+      "platforms": ["claude-code", "claude-chat", "agent-sdk"]
+    },
+    {
+      "id": "lead-scorer",
+      "label": "Lead Scorer",
+      "persona": "campaign-ops",
+      "tier": 1,
+      "description": "Weighted scoring from company fit, title seniority, tech stack, social presence",
+      "status": "available",
+      "prerequisites": ["core"],
+      "platforms": ["claude-code", "claude-chat"]
+    },
+    {
+      "id": "campaign-sequencer",
+      "label": "Campaign Sequencer",
+      "persona": "campaign-ops",
+      "tier": 2,
+      "description": "Multi-channel drip sequences orchestrating Clay + Gmail + Slack + Scheduled Tasks",
+      "status": "locked",
+      "prerequisites": ["template-personalizer", "lead-scorer"],
+      "platforms": ["claude-code"]
+    },
+    {
+      "id": "changelog-gen",
+      "label": "Changelog Generator",
+      "persona": "ship-captain",
+      "tier": 1,
+      "description": "Parse conventional commits into categorized CHANGELOG.md entries",
+      "status": "available",
+      "prerequisites": ["core"],
+      "platforms": ["claude-code", "claude-chat", "agent-sdk"]
+    },
+    {
+      "id": "pii-sweep",
+      "label": "PII Sweep",
+      "persona": "ship-captain",
+      "tier": 1,
+      "description": "Automated PII detection and replacement with sample data before publishing",
+      "status": "available",
+      "prerequisites": ["core"],
+      "platforms": ["claude-code"]
+    },
+    {
+      "id": "npm-publish",
+      "label": "npm Publish",
+      "persona": "ship-captain",
+      "tier": 2,
+      "description": "Full publish pipeline: version bump, changelog, build, publish, GitHub release",
+      "status": "locked",
+      "prerequisites": ["changelog-gen", "pii-sweep"],
+      "platforms": ["claude-code"]
+    },
+    {
+      "id": "secret-scanner",
+      "label": "Secret Scanner",
+      "persona": "guardian",
+      "tier": 1,
+      "description": "Scan full git history for accidentally committed secrets and credentials",
+      "status": "available",
+      "prerequisites": ["core"],
+      "platforms": ["claude-code"]
+    },
+    {
+      "id": "dep-audit",
+      "label": "Dependency Audit",
+      "persona": "guardian",
+      "tier": 1,
+      "description": "npm audit + Sonatype cross-reference for actionable vulnerability reports",
+      "status": "available",
+      "prerequisites": ["core"],
+      "platforms": ["claude-code"]
+    },
+    {
+      "id": "keychain-manager",
+      "label": "Keychain Manager",
+      "persona": "machinist",
+      "tier": 1,
+      "description": "Store, retrieve, list, and rotate macOS Keychain secrets with naming conventions",
+      "status": "available",
+      "prerequisites": ["core"],
+      "platforms": ["claude-code"]
+    },
+    {
+      "id": "launchagent-builder",
+      "label": "LaunchAgent Builder",
+      "persona": "machinist",
+      "tier": 1,
+      "description": "Generate validated com.berna.* plist files with template-driven scheduling",
+      "status": "available",
+      "prerequisites": ["core"],
+      "platforms": ["claude-code"]
+    },
+    {
+      "id": "supabase-schema",
+      "label": "Supabase Schema",
+      "persona": "architect",
+      "tier": 1,
+      "description": "Natural language to complete migration: tables, RLS, indexes, FK, TypeScript types",
+      "status": "available",
+      "prerequisites": ["core"],
+      "platforms": ["claude-code"]
+    },
+    {
+      "id": "chart-builder",
+      "label": "Chart Builder",
+      "persona": "architect",
+      "tier": 1,
+      "description": "Dark-themed Chart.js/Recharts with glass morphism, a11y, reduced-motion support",
+      "status": "available",
+      "prerequisites": ["core"],
+      "platforms": ["claude-code", "claude-chat"]
+    },
+    {
+      "id": "proposal-builder",
+      "label": "Proposal Builder",
+      "persona": "researcher",
+      "tier": 2,
+      "description": "Scaffold R&D proposal apps with glass morphism, scroll-spy, citations, Lighthouse 100",
+      "status": "locked",
+      "prerequisites": ["chart-builder"],
+      "platforms": ["claude-code"]
+    },
+    {
+      "id": "meeting-prep",
+      "label": "Meeting Prep",
+      "persona": "coordinator",
+      "tier": 2,
+      "description": "Pull attendee profiles, relevant docs, and recent threads into a briefing document",
+      "status": "locked",
+      "prerequisites": ["lead-scorer"],
+      "platforms": ["claude-code"]
+    }
+  ],
+  "edges": [
+    { "source": "core", "target": "template-personalizer" },
+    { "source": "core", "target": "lead-scorer" },
+    { "source": "template-personalizer", "target": "campaign-sequencer" },
+    { "source": "lead-scorer", "target": "campaign-sequencer" },
+    { "source": "core", "target": "changelog-gen" },
+    { "source": "core", "target": "pii-sweep" },
+    { "source": "changelog-gen", "target": "npm-publish" },
+    { "source": "pii-sweep", "target": "npm-publish" },
+    { "source": "core", "target": "secret-scanner" },
+    { "source": "core", "target": "dep-audit" },
+    { "source": "core", "target": "keychain-manager" },
+    { "source": "core", "target": "launchagent-builder" },
+    { "source": "core", "target": "supabase-schema" },
+    { "source": "core", "target": "chart-builder" },
+    { "source": "chart-builder", "target": "proposal-builder" },
+    { "source": "lead-scorer", "target": "meeting-prep" }
+  ]
+}

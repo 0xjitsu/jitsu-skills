@@ -1,0 +1,45 @@
+{
+  "name": "@0xjitsu/skills",
+  "version": "1.0.0",
+  "description": "Persona-based AI skill ecosystem — 7 personas, 14+ orchestration skills for outbound campaigns, open source publishing, security auditing, macOS automation, and full-stack development. Works with Claude Code, Claude Chat, and Agent SDK.",
+  "author": "0xjitsu",
+  "license": "AGPL-3.0-or-later",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/0xjitsu/jitsu-skills.git"
+  },
+  "homepage": "https://github.com/0xjitsu/jitsu-skills#readme",
+  "keywords": [
+    "claude-code",
+    "claude-skills",
+    "ai-agent",
+    "mcp",
+    "outbound-automation",
+    "security-audit",
+    "macos",
+    "developer-tools",
+    "prompt-engineering",
+    "agpl",
+    "dual-license"
+  ],
+  "bin": {
+    "jitsu-skills": "bin/cli.js"
+  },
+  "files": [
+    "bin/",
+    "skills/",
+    "templates/",
+    "plugin.json"
+  ],
+  "os": [
+    "darwin"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "build": "bash scripts/build-universal.sh",
+    "validate": "bash scripts/build-universal.sh",
+    "test": "node bin/cli.js list"
+  }
+}
