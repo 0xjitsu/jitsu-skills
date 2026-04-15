@@ -64,3 +64,18 @@ bash scripts/build-universal.sh  # Should show 0 errors
 bun bin/cli.js list              # Should list all skills with status
 bun bin/cli.js tree              # Should show prerequisite tree
 ```
+
+## Code Navigation & Memory (for contributors)
+
+When working in this repo or any downstream project, prefer these tools:
+
+| Task | Tool | Notes |
+|------|------|-------|
+| Search code | `Grep` (native) | ripgrep-backed, no subprocess |
+| File patterns | `Glob` (native) | Instant |
+| Structural overview | `smart-explore` skill | Token-efficient |
+| Symbol lookup | `Grep` with language anchors | e.g. `export function foo\b`, `class Foo\b` |
+| Cross-session memory | `claude-mem` + `mem-search` skill | Semantic vector DB |
+| Project-specific rules | This file (`CLAUDE.md`) | Always loaded first |
+
+**Do not** add Serena as a dependency or workflow assumption in new skills. It's intentionally disabled in the default environment.
