@@ -269,8 +269,9 @@ This repo is designed for both human and AI contributors.
 | [docs/adding-a-skill.md](docs/adding-a-skill.md) | Step-by-step skill creation guide |
 | [docs/architecture.md](docs/architecture.md) | How the universal skill format works |
 | `prompt.txt` files | Portable skill definitions for any agent harness |
+| [`coding-discipline` overlay](https://github.com/0xjitsu/jitsu-os/tree/main/skills/coding-discipline) | Karpathy's four LLM-coding rules — applied on top of any persona when writing or editing code in this repo |
 
-To contribute as an agent: read CLAUDE.md, create a skill following the guide, run `bash scripts/build-universal.sh`, submit a PR.
+To contribute as an agent: read CLAUDE.md, layer on the [`coding-discipline`](https://github.com/0xjitsu/jitsu-os/tree/main/skills/coding-discipline) overlay (Think Before Coding · Simplicity First · Surgical Changes · Goal-Driven Execution), create a skill following the guide, run `bash scripts/build-universal.sh`, submit a PR.
 
 ---
 

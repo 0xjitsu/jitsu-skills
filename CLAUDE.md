@@ -57,6 +57,21 @@ metadata:
 - Stage specific files (`git add <file>`), never `git add .`
 - Commit messages: present tense imperative, explain the why
 
+## Coding Discipline (when writing/editing skill code)
+
+When implementing skill logic, scripts under `scripts/`, or anything in `bin/`, layer the **`coding-discipline`** overlay on top of whichever persona is active. It enforces Karpathy's four LLM-coding rules:
+
+1. **Think Before Coding** — state assumptions, ask before guessing
+2. **Simplicity First** — minimum viable code; no speculative abstractions
+3. **Surgical Changes** — touch only what the request requires; don't refactor adjacent code
+4. **Goal-Driven Execution** — define done as a verifiable criterion, then verify
+
+Carve-outs apply for pure exploration, throwaway prototypes, and docs-only changes — see the skill's "When NOT to apply" section.
+
+- Canonical home: [jitsu-os/skills/coding-discipline/SKILL.md](https://github.com/0xjitsu/jitsu-os/tree/main/skills/coding-discipline)
+- Worked examples: [`references/EXAMPLES.md`](https://github.com/0xjitsu/jitsu-os/blob/main/skills/coding-discipline/references/EXAMPLES.md)
+- Upstream: [forrestchang/andrej-karpathy-skills](https://github.com/forrestchang/andrej-karpathy-skills) · [Karpathy on X](https://x.com/karpathy/status/2015883857489522876)
+
 ## Testing Changes
 
 ```bash
